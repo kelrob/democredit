@@ -11,7 +11,6 @@ export async function up(knex: Knex): Promise<void> {
 
     table.foreign('user_id').references('id').inTable('users').onDelete('CASCADE');
     table.index('user_id');
-    table.index('token_hash');
   });
 }
 

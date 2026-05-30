@@ -16,8 +16,7 @@ export async function up(knex: Knex): Promise<void> {
     table.timestamp('updated_at').notNullable().defaultTo(knex.fn.now());
 
     table.foreign('wallet_id').references('id').inTable('wallets').onDelete('RESTRICT');
-    table.index('wallet_id');
-    table.index('created_at');
+    table.index(['wallet_id', 'created_at'], 'idx_transactions_wallet_created');
   });
 }
 

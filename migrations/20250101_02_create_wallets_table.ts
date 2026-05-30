@@ -10,7 +10,6 @@ export async function up(knex: Knex): Promise<void> {
     table.timestamp('updated_at').notNullable().defaultTo(knex.fn.now());
 
     table.foreign('user_id').references('id').inTable('users').onDelete('RESTRICT');
-    table.index('user_id');
   });
 }
 
