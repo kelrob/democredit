@@ -41,10 +41,8 @@ const authenticate = createAuthMiddleware(revokedTokenRepo);
 app.get('/healthz', (_req, res) => res.json({ status: 'ok' }));
 app.use('/api/v1', v1Router(authService, walletService, authenticate));
 
-if (env.NODE_ENV !== 'production') {
-  app.get('/openapi.json', (_req, res) => res.json(openApiSpec));
-  app.use('/docs', apiReference({ spec: { content: openApiSpec } }));
-}
+app.get('/openapi.json', (_req, res) => res.json(openApiSpec));
+app.use('/docs', apiReference({ spec: { content: openApiSpec } }));
 
 app.use(errorMiddleware);
 
